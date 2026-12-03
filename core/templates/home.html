@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="mb-4">Instagram Comment-to-DM Bot</h1>
+    <p class="lead mb-4">Automatically send a private reply when someone comments a keyword on your posts.</p>
+    <a href="{% url 'ig_login' %}" class="btn btn-primary btn-lg">Connect Instagram Account</a>
+</div>
+
+{% if accounts %}
+<div class="mt-5">
+    <h3>Connected Accounts</h3>
+    <ul class="list-group">
+        {% for acc in accounts %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                @{{ acc.username }}
+                <a href="{% url 'manage_rules' acc.id %}" class="btn btn-sm btn-outline-primary">Manage Rules</a>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

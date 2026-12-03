@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+{% for account in accounts %}
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between">
+        <strong>@{{ account.username }}</strong>
+        <a href="{% url 'manage_rules' account.id %}" class="btn btn-sm btn-primary">Manage Rules</a>
+    </div>
+    <div class="card-body">
+        <p class="mb-1">IG ID: <code>{{ account.ig_user_id }}</code></p>
+        <p class="mb-0">Active Rules: {{ account.rules.count }}</p>
+    </div>
+</div>
+{% empty %}
+<p>No accounts connected yet. <a href="{% url 'ig_login' %}">Connect one now</a>.</p>
+{% endfor %}
+{% endblock %}

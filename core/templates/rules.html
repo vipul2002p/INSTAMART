@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Rules for @{{ account.username }}</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card mb-4">
+            <div class="card-header">Add New Rule</div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-success">Add Rule</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <h5>Existing Rules</h5>
+        {% for rule in rules %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <strong>Keyword:</strong> {{ rule.keyword }}<br>
+                        <small class="text-muted">{{ rule.dm_message|truncatechars:80 }}</small>
+                    </div>
+                    <a href="{% url 'delete_rule' rule.id %}" class="btn btn-sm btn-outline-danger"
+                       onclick="return confirm('Delete this rule?')">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No rules yet. Add one on the left.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
