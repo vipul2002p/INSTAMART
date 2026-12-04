@@ -15,6 +15,12 @@ def home(request):
     accounts = InstagramAccount.objects.filter(is_active=True)
     return render(request, "home.html", {"accounts": accounts})
 
+def privacy_policy(request):
+    return render(request, "privacy_policy.html")
+
+def terms_of_Service(request):
+    return render(request, "terms_of_service.html")
+
 def instagram_login(request):
     scopes = "instagram_business_basic,instagram_business_manage_comments,instagram_business_manage_messages"
     redirect_uri = request.build_absolute_uri("/auth/instagram/callback/")
