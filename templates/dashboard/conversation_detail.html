@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Conversation{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h4 class="page-title">{{ conversation.participant_username|default:"Instagram user" }}</h4>
+        <div class="page-sub">{{ conversation.participant_igsid }}</div>
+    </div>
+    <a href="{% url 'dashboard:home' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i>Back
+    </a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-pad chat-scroll">
+        {% for m in messages %}
+            <div class="msg-row">
+                <div class="msg-meta">
+                    <span class="badge badge-soft {% if m.direction == 'inbound' %}badge-inbound{% else %}badge-outbound{% endif %}">
+                        {{ m.direction }}
+                    </span>
+                    <span class="ms-2">{{ m.sent_at|date:"Y-m-d H:i" }}</span>
+                </div>
+                <div class="msg-text">{{ m.text }}</div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <i class="bi bi-chat"></i>
+                No messages in this conversation yet.
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<form method="post" class="card">
+    <div class="card-pad">
+        {% csrf_token %}
+        <label class="form-label">Manual reply</label>
+        <textarea name="text" class="form-control mb-3" rows="3" placeholder="Type your message..."></textarea>
+        <div class="d-flex justify-content-end">
+            <button class="btn btn-primary">Send message</button>
+        </div>
+    </div>
+</form>
+{% endblock %}

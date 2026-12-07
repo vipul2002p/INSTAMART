@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Instagram DM Bot{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F6F7F9;
+            --card: #FFFFFF;
+            --text: #172033;
+            --text-2: #687386;
+            --accent: #635BFF;
+            --border: #E8EBF0;
+            --success: #16A36A;
+            --warning: #E6A23C;
+            --danger: #DC5252;
+            --radius: 12px;
+        }
+        * { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); font-size: 14px; }
+        h1, h2, h3, h4, h5 { color: var(--text); font-weight: 600; letter-spacing: -0.01em; }
+
+        .app-shell { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 240px; background: var(--card); border-right: 1px solid var(--border);
+            padding: 20px 12px; position: sticky; top: 0; height: 100vh;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; padding: 4px 12px 20px; }
+        .brand-mark {
+            width: 32px; height: 32px; border-radius: 9px; background: var(--accent);
+            display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px;
+        }
+        .brand-name { font-weight: 600; font-size: 15px; }
+        .nav-section { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); padding: 16px 12px 6px; font-weight: 600; }
+        .nav-link-item {
+            display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+            border-radius: 8px; color: var(--text-2); text-decoration: none;
+            font-size: 13.5px; font-weight: 500; margin-bottom: 2px; transition: all .15s;
+        }
+        .nav-link-item:hover { background: var(--bg); color: var(--text); }
+        .nav-link-item.active { background: #EEF2FF; color: var(--accent); }
+        .nav-link-item i { font-size: 16px; }
+
+        .main { flex: 1; padding: 28px 32px; max-width: 1280px; }
+        .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .page-title { font-size: 22px; font-weight: 600; margin: 0; }
+        .page-sub { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); box-shadow: 0 1px 2px rgba(16,24,40,.04);
+        }
+        .card-pad { padding: 18px 20px; }
+
+        .stat-card { padding: 18px 20px; }
+        .stat-label { font-size: 12.5px; color: var(--text-2); font-weight: 500; }
+        .stat-value { font-size: 26px; font-weight: 700; margin-top: 6px; letter-spacing: -0.02em; }
+        .stat-icon {
+            width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+            background: #EEF2FF; color: var(--accent); font-size: 16px;
+        }
+
+        .table { margin: 0; font-size: 13.5px; }
+        .table thead th {
+            font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+            color: var(--text-2); font-weight: 600; border-bottom: 1px solid var(--border);
+            padding: 12px 20px; background: transparent;
+        }
+        .table tbody td { padding: 14px 20px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        .table tbody tr:last-child td { border-bottom: none; }
+        .table tbody tr:hover { background: #FAFBFC; }
+
+        .btn-primary {
+            background: var(--accent); border: none; font-weight: 500; font-size: 13.5px;
+            padding: 8px 16px; border-radius: 8px;
+        }
+        .btn-primary:hover { background: #524AE0; }
+        .btn-outline-secondary { font-size: 13.5px; border-radius: 8px; }
+
+        .badge-inbound { background: #EEF2FF; color: var(--accent); font-weight: 500; }
+        .badge-outbound { background: #ECFDF5; color: var(--success); font-weight: 500; }
+        .badge-soft { padding: 5px 10px; border-radius: 6px; font-size: 11.5px; }
+
+        .form-control, .form-select {
+            border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px; padding: 9px 12px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,91,255,.12);
+        }
+        .form-label { font-size: 12.5px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+        .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+
+        .alert { border-radius: 10px; font-size: 13.5px; border: 1px solid var(--border); }
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-2); }
+        .empty-state i { font-size: 32px; opacity: .4; display: block; margin-bottom: 10px; }
+
+        .msg-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+        .msg-row:last-child { border-bottom: none; }
+        .msg-meta { font-size: 11.5px; color: var(--text-2); margin-bottom: 4px; }
+        .msg-text { font-size: 13.5px; line-height: 1.5; }
+
+        .chat-scroll { max-height: 55vh; overflow-y: auto; }
+        .chat-scroll::-webkit-scrollbar { width: 6px; }
+        .chat-scroll::-webkit-scrollbar-thumb { background: #D6DAE1; border-radius: 3px; }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">IG</div>
+            <div class="brand-name">DM Bot</div>
+        </div>
+
+        <div class="nav-section">Workspace</div>
+        <a href="{% url 'dashboard:home' %}" class="nav-link-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            <i class="bi bi-grid-1x2"></i>Dashboard
+        </a>
+        <a href="{% url 'dashboard:chatbot_settings' %}" class="nav-link-item {% if request.resolver_match.url_name == 'chatbot_settings' %}active{% endif %}">
+            <i class="bi bi-robot"></i>Chatbot Settings
+        </a>
+
+        <div class="nav-section">System</div>
+        <a href="/admin/" target="_blank" class="nav-link-item">
+            <i class="bi bi-sliders"></i>Admin
+        </a>
+
+        {% if user.is_authenticated %}
+        <div style="position:absolute;bottom:20px;left:12px;right:12px;">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="nav-link-item w-100 border-0 bg-transparent text-start">
+                    <i class="bi bi-box-arrow-right"></i>Logout
+                </button>
+            </form>
+        </div>
+        {% endif %}
+    </aside>
+
+    <main class="main">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

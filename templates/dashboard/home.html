@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h4 class="page-title">Dashboard</h4>
+        <div class="page-sub">Overview of your Instagram DM activity</div>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+        <span class="badge badge-soft {% if chatbot_settings.is_enabled %}badge-outbound{% else %}bg-light text-secondary{% endif %}">
+            Chatbot {% if chatbot_settings.is_enabled %}ON{% else %}OFF{% endif %}
+        </span>
+        <a href="{% url 'dashboard:chatbot_settings' %}" class="btn btn-primary btn-sm">Settings</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Conversations</div>
+                    <div class="stat-value">{{ total_conversations }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-chat-dots"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Total messages</div>
+                    <div class="stat-value">{{ total_messages }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-envelope"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Inbound</div>
+                    <div class="stat-value">{{ inbound_count }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-arrow-down-left"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Outbound</div>
+                    <div class="stat-value">{{ outbound_count }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-arrow-up-right"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-pad d-flex justify-content-between align-items-center" style="border-bottom:1px solid var(--border);">
+        <strong style="font-size:15px;">Recent conversations</strong>
+    </div>
+    <table class="table">
+        <thead>
+        <tr><th>Participant</th><th>Last activity</th><th style="text-align:right;">Action</th></tr>
+        </thead>
+        <tbody>
+        {% for c in conversations %}
+            <tr>
+                <td>
+                    <div style="font-weight:500;">{{ c.participant_username|default:"Instagram user" }}</div>
+                    <div style="font-size:12px;color:var(--text-2);">{{ c.participant_igsid }}</div>
+                </td>
+                <td style="color:var(--text-2);">{{ c.last_message_at|date:"Y-m-d H:i" }}</td>
+                <td style="text-align:right;">
+                    <a href="{% url 'dashboard:conversation_detail' c.id %}" class="btn btn-outline-secondary btn-sm">Open</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3">
+                    <div class="empty-state">
+                        <i class="bi bi-inbox"></i>
+                        No conversations yet. Send a DM to your Instagram account to start.
+                    </div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
